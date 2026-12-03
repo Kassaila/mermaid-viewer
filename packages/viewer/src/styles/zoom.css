@@ -1,0 +1,151 @@
+dialog.mermaid-view-overlay {
+  box-sizing: border-box;
+  color: var(--mv-text, var(--mv-default-text, #3c3c43));
+  font-family: var(--mv-font-family, inherit);
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  margin: 0;
+  background: var(--mv-bg, var(--mv-default-bg, #ffffff));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+dialog.mermaid-view-overlay::backdrop {
+  background: transparent;
+}
+
+.mermaid-view-content {
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  border: 3px solid var(--mv-accent-muted, var(--mv-default-accent-muted, #5672cd));
+  border-radius: 0.5rem;
+}
+
+.mermaid-view-content--dragging {
+  cursor: grabbing;
+}
+
+.mermaid-view-content svg {
+  max-width: 90vw;
+  max-height: 90vh;
+  /* An explicit width prevents Safari from collapsing the SVG flex item to 0 × 0. */
+  width: 100%;
+  height: auto;
+}
+
+.mermaid-view-controls {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-columns: auto;
+  gap: 0.5rem;
+  z-index: 1000;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: color-mix(
+    in srgb,
+    var(--mv-surface, var(--mv-default-surface, #f6f6f7)) 80%,
+    transparent
+  );
+  border: 1px solid var(--mv-border, var(--mv-default-border, #e2e2e3));
+}
+
+.mermaid-view-scale,
+.mermaid-view-btn {
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--mv-border, var(--mv-default-border, #e2e2e3));
+  background: var(--mv-surface, var(--mv-default-surface, #f6f6f7));
+  color: var(--mv-text, var(--mv-default-text, #3c3c43));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mermaid-view-btn[hidden] {
+  display: none;
+}
+
+.mermaid-view-scale {
+  grid-row: 1;
+  grid-column: 1 / 3;
+  font-size: 0.875rem;
+  cursor: default;
+  user-select: none;
+}
+
+.mermaid-view-scale,
+.mermaid-view-btn_close {
+  grid-row: 1;
+}
+
+.mermaid-view-btn_zoom {
+  grid-row: 2;
+}
+
+.mermaid-view-btn_download {
+  grid-row: 3;
+}
+
+.mermaid-view-btn {
+  min-width: 2.5rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border 0.2s ease,
+    color 0.2s ease;
+}
+
+.mermaid-view-btn:hover {
+  background: var(--mv-surface-hover, var(--mv-default-surface-hover, #eeeeef));
+  border-color: var(--mv-accent, var(--mv-default-accent, #3451b2));
+}
+
+.mermaid-view-btn:active {
+  background: var(--mv-surface-active, var(--mv-default-surface-active, #e4e4e7));
+  border-color: var(--mv-accent-hover, var(--mv-default-accent-hover, #3a5ccc));
+}
+
+.mermaid-view-btn--copied {
+  color: var(--mv-accent, var(--mv-default-accent, #3451b2));
+  background: var(--mv-surface-active, var(--mv-default-surface-active, #e4e4e7));
+  border-color: var(--mv-accent-hover, var(--mv-default-accent-hover, #3a5ccc));
+}
+
+.mermaid-view-btn:focus {
+  outline: none;
+}
+
+.mermaid-view-btn:focus-visible {
+  outline: 2px solid var(--mv-accent, var(--mv-default-accent, #3451b2));
+  outline-offset: 2px;
+  border-color: var(--mv-accent, var(--mv-default-accent, #3451b2));
+}
+
+.mermaid-view-btn_text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mermaid-view-btn {
+    transition: none;
+  }
+}

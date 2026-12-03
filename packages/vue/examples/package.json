@@ -1,0 +1,24 @@
+{
+  "name": "vue-mermaid-viewer-example",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mermaid": "catalog:",
+    "vue": "catalog:",
+    "vue-mermaid-viewer": "workspace:*"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1",
+    "check:types": "vue-tsc --noEmit",
+    "check:ssr": "node ssr.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@vue/server-renderer": "catalog:",
+    "typescript": "catalog:",
+    "unplugin-vue": "catalog:",
+    "vite": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

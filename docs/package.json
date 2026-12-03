@@ -1,0 +1,16 @@
+{
+  "name": "mermaid-viewer-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vitepress build .",
+    "dev": "vitepress dev .",
+    "preview": "vitepress preview ."
+  },
+  "devDependencies": {
+    "mermaid": "catalog:",
+    "vitepress": "catalog:",
+    "vitepress-mermaid-viewer": "workspace:*",
+    "vue": "catalog:"
+  }
+}

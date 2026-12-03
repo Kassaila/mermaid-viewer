@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+coverage/
+*.tgz
+pnpm-publish-summary.json
+
+# Development
+/.tmp/
+/.kiro/
+/.claude/
+/.agents/
+/.codex/
+/.playwright-mcp/
+
+# VitePress
+/docs/.vitepress/cache/
+/docs/.vitepress/dist/
+/docs/.vitepress/.temp/
+

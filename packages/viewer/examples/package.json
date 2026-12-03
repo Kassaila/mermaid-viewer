@@ -1,0 +1,21 @@
+{
+  "name": "mermaid-viewer-vanilla-example",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mermaid": "catalog:",
+    "mermaid-viewer": "workspace:*"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1",
+    "check:types": "tsc --noEmit",
+    "check:ssr": "node ssr.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "pele": "1.13.0",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
